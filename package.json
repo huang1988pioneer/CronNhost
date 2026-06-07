@@ -1,0 +1,12 @@
+{
+  "name": "cron-nhost",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "cron": "node scripts/crud-nhost.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

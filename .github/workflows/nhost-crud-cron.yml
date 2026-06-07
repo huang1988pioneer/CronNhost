@@ -1,0 +1,29 @@
+name: Nhost CRUD Cron
+
+on:
+  schedule:
+    # Runs at 05:12, 11:12, 17:12, and 23:12 Asia/Taipei.
+    - cron: '12 3,9,15,21 * * *'
+  workflow_dispatch:
+
+jobs:
+  crud-nhost:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run Nhost CRUD
+        env:
+          NHOST_GRAPHQL_URL: ${{ secrets.NHOST_GRAPHQL_URL }}
+          NHOST_ADMIN_SECRET: ${{ secrets.NHOST_ADMIN_SECRET }}
+          NHOST_CRUD_TABLE: ${{ vars.NHOST_CRUD_TABLE || 'cron_pings' }}
+          NHOST_KEEP_RECORD: ${{ vars.NHOST_KEEP_RECORD || '0' }}
+        run: npm run cron
